@@ -1,6 +1,9 @@
 services:
   - type: web
-    name: google-finance-api
-    env: docker
+    name: fioogapi
+    env: python
+    region: singapore
     plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn -k uvicorn.workers.UvicornWorker app.main:app --bind 0.0.0.0:$PORT"
     autoDeploy: true
